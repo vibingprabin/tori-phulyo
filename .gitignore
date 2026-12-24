@@ -1,0 +1,42 @@
+# Everything is ignored unless it is allowed below, so nothing private or
+# copyrighted is published by accident.
+/*
+!/.gitignore
+!/README.md
+!/media/
+!/scripts/
+!/film/
+!/song/
+
+# scripts: code only (the local font is not ours to share)
+/scripts/*
+!/scripts/*.py
+!/scripts/requirements-audio.txt
+
+# film: source, tools and page files; no renders, references, notes or old copies
+/film/*
+!/film/src/
+!/film/tools/
+!/film/*.html
+!/film/*.mjs
+!/film/package.json
+!/film/package-lock.json
+/film/film_v1.html
+/film/tools/dbg*.js
+
+# song: only the measured melody the film needs; never the recording
+/song/*
+!/song/voice_curve.json
+
+# always
+node_modules/
+.venv/
+__pycache__/
+.profile-*/
+.env*
+*.log
+*.wav
+*.mp3
+*.webm
+*.ttf
+*.otf

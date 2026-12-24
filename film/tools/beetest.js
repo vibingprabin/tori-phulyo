@@ -1,0 +1,6 @@
+// screen position of the bee on every frame of the scenes it shares with others; largest step, and the loop seam
+(()=>{const P=1/Math.tan(25*Math.PI/180),A=.5625,out={},pr=(p,c)=>{const e=[p[0]-c.pos[0],p[1]-c.pos[1],p[2]-c.pos[2]],y=c.yaw,q=c.pitch;let x=e[0]*Math.cos(y)-e[2]*Math.sin(y),z=e[0]*Math.sin(y)+e[2]*Math.cos(y),Y=e[1]*Math.cos(q)+z*Math.sin(q);z=-e[1]*Math.sin(q)+z*Math.cos(q);const d=-z;return[540*(1+P*c.zoom/A*x/d),960*(1-(P*c.zoom*Y/d)-.2083*1),d];};
+ const at=f=>{window.setTime(f);const s=window.scenes(f),b=window.CHb.last;if(f<1401&&f>1070)return[...pr(b.p,s.cam),b.s];if(f>=1640&&f<1749)s.draw({E:new L0(),T:new L0(),F:new L0()},{hang:window.girlHang});return[...pr(b.p,s.ecam),b.s];};
+ class L0{push(){}}
+ const run=(n,a,b,st=6)=>{let m=[0,0],prev=null,t=[];for(let f=a;f<=b;f++){let q=at(f);if(prev){const d=Math.hypot(q[0]-prev[0],q[1]-prev[1]);if(d>m[0])m=[Math.round(d),f];}prev=q;if((f-a)%st===0||f===b)t.push([f,...q.map((v,i)=>i<2?Math.round(v):+v.toFixed(3))].concat(Math.round(12*q[3]*P/A/q[2]*540)));}out[n]={maxStep:m,t};};
+ run('A',262,360,7);run('B',1071,1400,11);run('C7',1512,1577,8);run('C8',1579,1639,6);run('C9',1640,1759,7);out.f0=at(0).map(v=>+v.toFixed(2));out.f1760m=at(1759).map(v=>+v.toFixed(2));out.max=Object.fromEntries(Object.entries(window.dyns).map(([k,d])=>[k,d.max]));return JSON.stringify(out);})()
