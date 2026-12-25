@@ -1,0 +1,10 @@
+// Night sky: a dome that also lights everything, with stars that hold still.
+import {THREE,GN} from './kit.js';
+export const SKY={top:new THREE.Color(),hor:new THREE.Color(),sun:new THREE.Vector3(0,1,0),sunC:new THREE.Color(),halo:0,low:new THREE.Color()};
+export function skyAt(d,o){const y=Math.max(0,d.y),k=Math.pow(1-y,4.2);o.copy(SKY.top).lerp(SKY.hor,k);const g=Math.max(0,d.dot(SKY.sun)),h=SKY.halo*Math.pow(g,6);o.r+=SKY.sunC.r*h;o.g+=SKY.sunC.g*h;o.b+=SKY.sunC.b*h;return o;}
+export function dome(r=900){const u={top:{value:SKY.top},hor:{value:SKY.hor},low:{value:SKY.low},sun:{value:SKY.sun},sunC:{value:SKY.sunC},halo:{value:0},cl:{value:.5},tm:{value:0},lk:{value:1},st:{value:0}};const m=new THREE.Mesh(new THREE.SphereGeometry(r,48,32),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,toneMapped:false,uniforms:u,vertexShader:'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:'varying vec3 d;uniform vec3 top,hor,low,sun,sunC;uniform float halo,cl,tm,lk,st;'+GN+`void main(){vec3 n=normalize(d);float y=max(0.,n.y);vec3 c=mix(top,hor,pow(1.-y,4.2));c+=sunC*halo*pow(max(0.,dot(n,sun)),6.);
+   vec2 q=n.xz/(n.y+.16);float a=f3(vec3(q*vec2(.55,1.5)+vec2(tm,0.),1.+tm*.2),5);c+=(a-.47)*cl*.42*hor*smoothstep(.0,.12,n.y);
+   // stars: small squares, few bright, many faint; a soft band of them across the sky
+   if(st>0.){float az=atan(n.x,n.z)*46.,el=asin(clamp(n.y,-1.,1.))*46.;vec2 g=vec2(az*max(.2,cos(el/46.)),el)*1.6,i=floor(g),f=fract(g)-.5;float h=h31(vec3(i,3.)),b=exp(-pow((n.y-.55-.5*n.x)*2.4,2.));vec2 o=(vec2(h31(vec3(i,7.)),h31(vec3(i,9.)))-.5)*.7;float s=step(max(abs(f.x-o.x),abs(f.y-o.y)),.035+.075*pow(h31(vec3(i,5.)),5.));c+=st*s*step(1.-.16-.45*b,h)*mix(vec3(.75,.85,1.2),vec3(1.2,1.,.8),h31(vec3(i,11.)))*(.25+1.4*pow(h31(vec3(i,13.)),4.))*smoothstep(-.01,.12,n.y);c+=st*b*.035*vec3(.6,.6,1.1)*(.5+a)*smoothstep(0.,.3,n.y);}
+   c=mix(c,low,smoothstep(.0,-.05,n.y)*lk);gl_FragColor=vec4(c,1.);}`}));m.frustumCulled=false;m.renderOrder=-9;m.userData.u=u;m.onBeforeRender=()=>{u.halo.value=SKY.halo;};return m;}

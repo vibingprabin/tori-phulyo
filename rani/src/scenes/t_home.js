@@ -1,0 +1,7 @@
+import {THREE,smooth} from '../kit.js';import {home,night,setMoon,gh,way,TREE} from '../home.js';import {her,him,small,KID,GIRL,WOMAN,face} from '../people.js';import {stand,sit,path} from '../act.js';
+export default{in:1000,out:1010,build(){const g=new THREE.Group(),h=home();g.add(h);const A=[0,1,2,3].map(i=>her(i,30)),B=[0,1,2,3].map(i=>him(i)),k=small(KID,.52),q=small(GIRL,.75);for(const a of A)g.add(a.g,a.s,a.v);g.add(...B,k.q,q.q);
+  return{group:g,update(t,S){const e=C(t).p,m=t<1002?1:t<1003?.1:.8;night(S,m);setMoon(h.moon,e,m);h.vine.set([.15,.4,.7,1,1][Math.floor(t-1000)]??1);h.hm.userData.u.lit.value=.8;h.town.mat.userData.u.lit.value=.7;
+    [...A.keys()].forEach(i=>{const P=path(gh,[-3.3+i*2.1,3.2],0);if(i===3&&t>=1002)sit(A[i].g,[.2,.45,.75],0,gh,{t,seat:.10,chair:1,head:0});else stand(A[i].g,P,0,{t,w:.07,smile:.4});A[i].s.wear(A[i].g);const r=A[i].v.root(A[i].g);A[i].v.wear(A[i].g,w=>({p:r.clone().add(new THREE.Vector3(0,-w*.7,-.03-.05*w)),side:new THREE.Vector3(.24+.04*w,0,0)}));stand(B[i],path(gh,[-2.4+i*2.1,2.6],0),0,{t,smile:.3,slump:i===3?.8:0});});
+    stand(k.g,path(k.gr(gh),k.l([-1.3,0,4.3]).filter((_,i)=>i!==1),0),0,{t,smile:.8});k.s.wear(k.g,{len:.7});stand(q.g,path(q.gr(gh),q.l([1.0,0,4.1]).filter((_,i)=>i!==1),0),0,{t});q.s.wear(q.g);
+    S.pts=[[0,1.9,1.2,14],[-2.5,2,5.5,12],[2.5,2,5.5,12]];}};},cam:t=>C(t)};
+const C=t=>{const L=[[0,1.9,9.5,0,1.9,0,44],[4,7,16,0,3,-10,52],[-9,5,9,2,2,-4,50],[-2,2.2,11,5,5,-9,55],[0,1.6,4.6,0,1.5,0,40]];const c=L[Math.floor(t-1000)]||L[0];return{p:c.slice(0,3),t:c.slice(3,6),fov:c[6]};};

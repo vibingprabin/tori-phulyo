@@ -56,3 +56,23 @@ The music is not owned by the maker of this project. All rights to the song, its
 - **Body shape:** built from the MakeHuman base mesh (CC0)
 
 The music is not owned by the maker of this project. All rights to the song, its lyrics and the recording belong to their respective owners. This is a non-commercial tribute.
+
+# Swarga Ki Rani
+
+<p align="center"><img src="media/rani-preview.gif" width="270" alt="Preview: she stands on the moon, he crosses a pond of lamps, her veil is lifted, a veil becomes a road to the moon"></p>
+
+**[Watch the full demo](media/rani-demo.mp4)** (2 minutes 4 seconds, with music). Please listen to the full original: [the song on YouTube](https://www.youtube.com/watch?v=mQBqfw1wKu0).
+
+| | | |
+|---|---|---|
+| ![A lane of lamps under the moon](media/rani-lane.jpg) | ![He crosses the pond on stones](media/rani-pond.jpg) | ![Her veil is lifted](media/rani-veil.jpg) |
+| ![Old, hand in hand, under a rainbow at night](media/rani-ridge.jpg) | ![A memory inside a drop of dew](media/rani-dew.jpg) | ![Hand in hand on the moon](media/rani-moon.jpg) |
+
+## Credits
+
+- **Song:** "Swarga Ki Rani" (shortened)
+- **Singer and composer:** Narayan Gopal
+- **Lyricist:** Ratna Shumsher Thapa
+- **Label and video source:** Music Nepal, on YouTube
+
+The music is not owned by the maker of this project. All rights to the song, its lyrics and the recording belong to their respective owners. This is a non-commercial tribute.

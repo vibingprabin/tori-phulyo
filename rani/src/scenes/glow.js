@@ -1,0 +1,5 @@
+// Her smile, seen from outside: the moon is full and the valley lights up, window by window.
+import {THREE,clamp,lerp,smooth,glide} from '../kit.js';import {moon} from '../town.js';import {town,MOON} from '../hill.js';
+export default{in:18.7,out:20.4,rig:{f:2,d:1,hand:.1,bank:0},build(){const g=new THREE.Group(),T=town(),m=moon(18);g.add(T,m);return{group:g,update(t,S){const c=C(t).p,k=smooth(18.8,20.1,t);m.set({p:MOON,face:[c[0]-MOON[0],c[1]-MOON[1],c[2]-MOON[2]],power:1.0,eye:c});T.mat.userData.u.lit.value=.12+.88*k;T.mat.userData.u.power.value=2.6;
+  Object.assign(S,{sun:[.45,.95,.55],sunK:4.4,sunC:'#a9c0ff',soft:.06,top:'#0b1c5c',hor:'#5a4fb0',low:'#1a1838',skyK:.85,cl:.5,amb:.22,skyLight:1.7,fog:.0011,fogC:'#4a4696',stars:1.1,shadow:62,shadowAt:[0,12,0],glow:.09,lens:0,vig:.8,pts:T.plots.filter((_,i)=>i%21===3).slice(0,6).map(p=>[p[0]+1,p[1]+2,p[2]+4.2,60*k])});}};},cam:t=>C(t)};
+function C(t){const c=glide(t,[[18.5,[1,24,60, 3,54,-40, 36]],[18.9,[1,24,60, 3,52,-40, 37]],[20.0,[.5,27,56, 2.5,33,-38, 52]],[20.6,[.5,27.5,54, 2.5,31.5,-38, 53]]]);return{p:c.slice(0,3),t:c.slice(3,6),fov:c[6]};}
