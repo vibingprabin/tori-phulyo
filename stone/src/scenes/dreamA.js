@@ -1,0 +1,6 @@
+// He sleeps among them. Without a sound the stones leave the ground.
+import {field} from './fields.js';import {gh,lane} from '../field.js';import {lie} from '../act.js';import {smooth,lerp,key,secOf,n1} from '../kit.js';import {dust,burst} from '../world.js';
+export const up=(b,at,k=1)=>(i,L)=>{const d=Math.hypot(L.x-1.5,L.z),a=at+.05*d*.5+((i*7)%5)*.18,q=Math.max(0,b-a),h=q<=0?0:(.5*q*q/(1+.22*q))*k;return[h*(1+.35*Math.sin(i*2.3))+.25*Math.sin(b*.5+i)*Math.min(1,q),q*.06*Math.sin(i*1.7),q*.05*Math.cos(i*2.9)];};
+let D=null;
+export default field(79.0,86.6,(b,e)=>{const u=smooth(80.4,85.6,b);return{p:[.7+.3*u,1.35-.8*u,2.75-1.1*u],t:[lerp(1.3,.4,u),lerp(.15,4.2,u),lerp(.1,-6.5,u)],fov:lerp(52,54,u),roll:-.06*u};},(b,e,S,{man,st,t,g})=>{if(!g.userData.d){const L=[0,-1,1,2,-2].map(lane);g.userData.d=dust(L.flatMap((l,i)=>[0,1.1,2.2].flatMap(q=>burst(secOf(80.3+.03*Math.hypot(l.x-1.5,l.z)+q),[l.x,.35+q*.6,l.z],{n:8,v:.5,up:-.3,s0:.3,s1:1.6,k:.3,life:2.2,seed:i*9+q,spread:l.r*1.6}))),{color:'#5b5a86'});g.add(g.userData.d);}g.userData.d.set(t,.7);
+  st.userData.u.front.value=-9;st.set(t,up(b,80.0));lie(man,[1.6,gh(1.6,.2),.2],.95,gh,{t,ash:.55,stone:.0});Object.assign(S,{sun:[4,6,4],sunK:4,sunC:'#9fd0d8',soft:.10,halo:.05,top:'#0b2f52',hor:'#3f7f9c',skyK:1.45,cl:1.6,bruise:.2,shadow:14,shadowAt:[1.2,1.5,-4],lens:.010,fog:.006,ex:1.8});});

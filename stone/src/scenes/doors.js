@@ -1,0 +1,10 @@
+// Room by room, faster and faster: one door on every beat, then two; he runs in front of us. It ends in front of a chair.
+import {THREE,clamp,smooth,lerp,key,secOf,music,rng,beatOf} from '../kit.js';import {sculpture,ash} from '../world.js';import {makeMan} from '../man.js';import {path,stand} from '../act.js';import {ring} from '../house.js';import {fl,base} from './houses.js';import {hallway} from './hall.js';
+import {stones} from '../field.js';
+const L=5.2,DB=[114.2,115,116,117,118,118.95,119.5,119.95,120.45,120.95,121.4,121.8],Z=i=>-i*L;const K=[[113.5,Z(-.8)],...DB.map((b,i)=>[b,Z(i),'l']),[122.75,Z(11)-2.6,'o'],[124,Z(11)-2.7]];
+export default{in:114.05,out:122.7,rig:{f:3.2,d:.8,hand:.45,kick:.3,bank:.012},build(){const g=new THREE.Group();g.add(ash(fl,{at:[0,-28],near:36,far:120,n:640,tint:[.95,1.05,.9]}));hallway(g,13,{L,z0:0,H:4.6,W:5.6});
+    const st=[];for(let i=0;i<12;i++){for(const s of i>7?[-1,1]:[i%2?1:-1]){const f=sculpture(),sz=1.2+.17*i;f.material.userData.wantsEnv=true;f.scale.setScalar(sz);f.position.set(s*(1.95-.02*i),fl(s*2,Z(i)-L/2)-.1,Z(i)-L/2+.6*s);f.rotation.y=i*1.7;g.add(f);st.push([f,i]);}const r=ring(6,.6,8);if(i%2===0){r.position.set(0,3.5,Z(i)-L/2);g.add(r);}}
+    const man=makeMan();g.add(man);{const f=sculpture();f.material.userData.wantsEnv=true;f.scale.setScalar(3.5);f.position.set(0,fl(0,-62.9)-.1,-62.9);f.set({k:1,cold:1});g.add(f);}const P=path(fl,[0,0],Math.PI);
+    return{group:g,update(b,S){const t=secOf(b),z=key(b,K),s=-z+2.6;for(const[f,i]of st){const u=b-DB[i]+.55,c=smooth(0,.5,u);f.set({k:smooth(.1,.75,u),cold:c,heat:.4*(1-c)});}const run=smooth(114,118,b);stand(man,P,Math.min(s,60.4),{t,run:.3+.7*run,stride:1.5+.9*run,ash:.3,arms:.8,look:[0,1.6,z-9]});
+      base(S,{shadowAt:[0,1.4,z-3],shadow:8,sun:[.6,2.4,8],sunK:2.4,amb:1.1,lamp:b>121.8?[.8,3.0,-57.2]:[0,3.2,Math.round((z-3.4)/(2*L)+.25)*2*L-L/2],lampK:40+18*music.kick(b),lampR:.6,lens:.012,shutter:.75});}};},
+  cam(b){const z=key(b,K),q=(b-114)/8.7;return{p:[.35*Math.sin(b*.8),lerp(1.15,1.45,q),z+1.1],t:[0,1.55,z-4],fov:lerp(44,60,smooth(117,121,b))-14*smooth(121.6,122.7,b)};}};

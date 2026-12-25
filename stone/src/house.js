@@ -1,0 +1,19 @@
+import {THREE,stuff,rng} from './kit.js';
+// old plaster, bruised green and ochre, stained from below; and dark wood
+let PL=null,WD=null;
+// big blocks: the colour is chosen per block, with a worn lighter edge
+const BLK=(c)=>`vec3 q=wp/${c.toFixed(3)}+.013,id=floor(q),fr=abs(fract(q)-.5);vec3 an=abs(nn);float ed=an.x>.5?max(fr.y,fr.z):an.y>.5?max(fr.x,fr.z):max(fr.x,fr.y);ed=smoothstep(.43,.5,ed);float r=fract(sin(dot(id,vec3(12.99,78.23,37.72)))*43758.5);vec3 g=id*${c.toFixed(3)};`;
+export const plaster=()=>PL||(PL=stuff({world:true,side:THREE.DoubleSide,body:BLK(.2)+`float a=f3(g*.7,3)+.16*(r-.5);col=mix(vec3(.62,.40,.16),vec3(.16,.40,.34),smoothstep(.44,.56,a));col=mix(col,vec3(.72,.30,.13),step(.93,r));col=mix(col,vec3(.12,.17,.22),.75*smoothstep(1.3,.1,g.y+.7*(r-.5)));col*=.82+.36*r;col*=1.+.22*ed;rgh=.9;`}));
+const three=c=>{const q=new THREE.Color(c);return`vec3(${q.r.toFixed(3)},${q.g.toFixed(3)},${q.b.toFixed(3)})`;},PC={};
+// walls and floors in the colours of one room
+export const paint=(a,b,c,{s=.2,mix=.5}={})=>PC[a+b+c+s]||(PC[a+b+c+s]=stuff({world:true,side:THREE.DoubleSide,body:BLK(s)+`float a=f3(g*.7,3)+.16*(r-.5);col=mix(${three(a)},${three(b)},smoothstep(${(mix-.06).toFixed(2)},${(mix+.06).toFixed(2)},a));col=mix(col,${three(c)},step(.92,r));col*=.84+.32*r;col*=1.+.22*ed;rgh=.88;`}));
+export const wood=()=>WD||(WD=stuff({world:true,body:BLK(.1)+`col=mix(vec3(.22,.10,.07),vec3(.40,.20,.11),r);col*=1.+.2*ed;rgh=.7;`}));
+export const box=(w,h,d,x,y,z,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;return o;};
+// a wall in the xy plane with an arched opening. w,h wall; dw,dh opening; r arch
+export function wall(w,h,dw,dh,{t=.35,arch=.0,x0=0,m=plaster()}={}){const s=new THREE.Shape();s.moveTo(-w/2,0);s.lineTo(-w/2,h);s.lineTo(w/2,h);s.lineTo(w/2,0);s.lineTo(x0+dw/2,0);s.lineTo(x0+dw/2,dh);if(arch)s.absellipse(x0,dh,dw/2,arch,0,Math.PI,false);else s.lineTo(x0-dw/2,dh);s.lineTo(x0-dw/2,0);s.closePath();const g=new THREE.ExtrudeGeometry(s,{depth:t,bevelEnabled:false,curveSegments:28});g.translate(0,0,-t/2);const o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=true;return o;}
+export const flameMat=k=>new THREE.MeshBasicMaterial({color:new THREE.Color(1,.52,.17).multiplyScalar(k),fog:false});
+export function candle(h=.22,k=7){const g=new THREE.Group(),c=new THREE.Mesh(new THREE.BoxGeometry(.045,h,.045),new THREE.MeshStandardMaterial({color:0xcfc3a0,roughness:.6,emissive:0xff8a30,emissiveIntensity:.12}));c.position.y=h/2;c.castShadow=true;const f=new THREE.Mesh(new THREE.BoxGeometry(.034,.034,.034),flameMat(k));f.scale.set(1,2.6,1);f.position.y=h+.045;g.add(c,f);g.flame=f;return g;}
+// iron ring with candles, hanging
+export function ring(n=8,r=.75,k=7){const g=new THREE.Group(),ir=new THREE.MeshStandardMaterial({color:0x14110e,roughness:.6,metalness:.6}),t=new THREE.Mesh(new THREE.TorusGeometry(r,.035,4,8),ir);t.rotation.x=Math.PI/2;t.castShadow=true;g.add(t);g.fl=[];for(let i=0;i<n;i++){const a=i/n*6.283,c=candle(.16,k);c.position.set(Math.cos(a)*r,.02,Math.sin(a)*r);g.add(c);g.fl.push(c.flame);}for(let i=0;i<3;i++){const a=i*2.094,b=new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,Math.hypot(r,1.3),6),ir);b.position.set(Math.cos(a)*r/2,.65,Math.sin(a)*r/2);b.lookAt(0,1.3,0);b.rotateX(Math.PI/2);g.add(b);}const c=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,6,6),ir);c.position.y=4.3;g.add(c);return g;}
+// the free-standing door on the plain: a piece of wall, a frame, warm light behind
+export function doorway(){const g=new THREE.Group(),w=wall(3.6,4.1,1.25,2.35,{t:.4,arch:.35});g.add(w,box(.13,2.5,.5,-.69,1.25,0,wood()),box(.13,2.5,.5,.69,1.25,0,wood()));const l=new THREE.Mesh(new THREE.PlaneGeometry(1.25,2.7),new THREE.MeshBasicMaterial({color:new THREE.Color(1,.55,.20).multiplyScalar(1.5),fog:false}));l.position.set(0,1.35,-.17);g.add(l);return g;}

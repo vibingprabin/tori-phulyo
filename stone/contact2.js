@@ -1,0 +1,4 @@
+(async()=>{const w=await import('/stone/src/world.js'),A=window.api,out=[],P=(m,S)=>m.X[m.ix['finger3-3.'+S]],gap=(m,st)=>['L','R'].map(S=>{const d=P(m,S).clone().sub(st.userData.c);return Math.round((d.length()-w.onStone(st,d.toArray()).sub(st.userData.c).length())*100);});
+for(const b of[139.6,140.2,140.8]){A.setTime(b);const c=A.built.group.children,m=c.filter(o=>o.X),st=c.filter(o=>o.userData.c).pop();out.push(['push together '+b,m.map(x=>gap(x,st))]);}
+for(const b of[98.9,99.4,104.9,105.2,110.5,110.9]){A.setTime(b);const B=A.built;if(!B.man)continue;B.group.updateMatrixWorld(true);const i=b<101?0:b<107?1:2,h=B.her[i];let d=9;for(const S of'LR')for(const Q of'LR')d=Math.min(d,P(B.man,S).clone().applyMatrix4(B.man.matrixWorld).distanceTo(P(h,Q).clone().applyMatrix4(h.matrixWorld)));out.push(['hands in the room '+b,Math.round(d*100)]);}
+return out;})()

@@ -1,0 +1,4 @@
+// "wrong things": seen from above, the sun sinks and every stone throws a long black shadow at him; the gold goes out
+import {field} from './fields.js';import {gh,lane} from '../field.js';import {path,stand} from '../act.js';import {smooth,lerp,key,clamp} from '../kit.js';
+const P=path(gh,[1.9,-6.2],Math.PI);
+export default field(74.4,79.0,(b,e)=>({p:[2.4,15-3*e,-1.0],t:[1.8,0,-8.0],fov:46,roll:.12-.22*e}),(b,e,S,{man,st,t})=>{const q=clamp((b-74.4)/4);st.userData.u.front.value=300;st.userData.u.back.value=key(b,[[74.4,-9],[74.9,3],[78.2,120],[79,300]]);st.set(t);stand(man,P,0,{t,ash:.55,slump:.5,sad:1,arms:.05,turn:.5*Math.sin(b*2.2),off:0});const el=lerp(.50,.10,Math.pow(q,.6));Object.assign(S,{sun:[-Math.cos(el)*.9,Math.sin(el),-.42],sunK:9*(1-smooth(78.2,79,b)*.6),sunC:'#ff9a5a',skyK:1.25,bruise:.12,ex:1.7,shadow:34,shadowAt:[1,0,-7],lens:.03,soft:.012});},{rig:{f:1.4}});

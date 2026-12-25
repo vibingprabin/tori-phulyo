@@ -1,0 +1,4 @@
+// The plain: crane up over all the stones; gold wakes in them one by one; the shadows of evening reach for him.
+import {THREE,clamp,smooth,lerp,key,secOf,music,rng,n1} from '../kit.js';import {ground,stones,gh,lane} from '../field.js';import {rocks} from '../world.js';import {makeMan} from '../man.js';import {path,stand,lie} from '../act.js';
+export const field=(a,z,cam,act,o={})=>({in:a,out:z,rig:{f:1.6,d:.85,hand:.35,kick:.05,bank:.006,...(o.rig||{})},build(){const g=new THREE.Group(),st=stones(40),man=makeMan();g.add(ground(o.ground),st,man);g.add(rocks(gh,240,r=>{const x=-26+r()*56,z=-34+r()*44;return Math.hypot(x-1.5,z)<2?[0,0,0]:[x,z,.03+.22*r()**6];},{seed:81}));
+    return{group:g,st,man,update(b,S){const t=secOf(b);Object.assign(S,{sun:[-8,2.0,4],sunK:5,sunC:'#ffb27a',halo:.35,top:'#274b86',hor:'#ff8a52',skyK:1.3,cl:1.0,shadow:22,shadowAt:[1.5,1,-8],lens:.02,fog:.0032,bruise:.08,ex:1.5});act(b,(b-a)/(z-a),S,{man,st,t,g});}};},cam:b=>cam(b,(b-a)/(z-a))});

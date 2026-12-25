@@ -1,0 +1,1 @@
+import {great} from './greats.js';import {key,smooth,lerp} from '../kit.js';export default great(26.70,29.90,(b,e,t,y)=>{const u=key(b,[[26.7,0],[29.5,1,'s'],[30.3,1.02]]);return{p:[t.x-6.6-.2*u,t.y+.1+4.25*u,t.z+6+51.2*u*u],t:[t.x-2.6+5.6*u,t.y+.9+9.7*u,t.z],fov:38,roll:0};},{near:44,at:[-3,18],shadow:32,rig:{f:2.4,d:1,hand:.4,kick:0}});

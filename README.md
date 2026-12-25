@@ -36,3 +36,23 @@ The music is not owned by the maker of this project. All rights to the song, its
 - **Label:** Columbia Records
 
 The music is not owned by the maker of this project. All rights to the song, its lyrics and the recording belong to their respective owners. This is a non-commercial tribute.
+
+# Like a Stone
+
+<p align="center"><img src="media/stone-preview.gif" width="270" alt="Preview: a golden flame, floating stones and a lit door, a warm hand on a stone hand"></p>
+
+**[Watch the full demo](media/stone-demo.mp4)** (79.5 seconds, with music). Please listen to the full original: [the song on YouTube](https://www.youtube.com/watch?v=7QU1nvuxaMA).
+
+| | | |
+|---|---|---|
+| ![He pushes a stone uphill](media/stone-push.jpg) | ![A great flame turns to stone](media/stone-flame.jpg) | ![A field of every stone he pushed](media/stone-field.jpg) |
+| ![Stones float above a lit door](media/stone-door.jpg) | ![Two people at a table](media/stone-table.jpg) | ![A warm hand on a hand of stone](media/stone-hand.jpg) |
+
+## Credits
+
+- **Song:** "Like a Stone", 2002 (excerpt)
+- **Artist and songwriters:** Audioslave
+- **Video source:** AudioslaveVEVO on YouTube
+- **Body shape:** built from the MakeHuman base mesh (CC0)
+
+The music is not owned by the maker of this project. All rights to the song, its lyrics and the recording belong to their respective owners. This is a non-commercial tribute.

@@ -1,0 +1,1 @@
+import {great,geo} from './greats.js';import {key,smooth,lerp} from '../kit.js';export default great(29.90,31.70,(b,e,t,y)=>({p:[t.x+1.15-.06*e,t.y+.16,t.z+2.0-.22*e],t:[t.x-.30,t.y+.17,t.z+.20],fov:31-2*e,roll:.02}),{lens:.012,lamp:.16,shadow:5,shadowAt:[-3,2.5,9],near:16,rig:{f:3}});
