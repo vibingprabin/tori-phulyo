@@ -1,0 +1,25 @@
+// 48.9-49.75 Ten frames. The quilt lays itself out ahead of us; thousands of panels, one heart, one candle.
+import {THREE,C,paper,rect,disc,group,flame,embers,smooth,out,clamp,rng,noise,lerp,PER} from '../kit.js';
+// October 1987, Washington: 1,920 panels, each 3 x 6 feet (the size of a grave), sewn in squares of eight. Here: 12 x 20 squares x 8 = 1,920.
+const PW=1.5,PH=3.0,GAP=.34,NAMES=['TOM','ROSA','JAMES','DAVID','MY SON','LUIS','ANNE','PETER','MIKE','DAD','JOEY','CARL'];
+const cy=b=>lerp(-7.6,.9,(b-48.9)/.85);
+export default{in:48.9,out:49.75,rig:{f:3,d:.8,hand:.5,kick:.4,carry:.25},
+ cam:b=>{const y=cy(b);return{p:[0,y-8,21.5],t:[0,y+.6,0],roll:0,fov:40};},
+ build(){const g=new THREE.Group(),r=rng(87);g.add(rect(90,120,'#e9dfc8',{z:-.5}));
+  const cool=['#3d5f8f','#4b86a3','#3f8f8c','#5a6fa8','#6fa0b0','#4a6a86'];
+  const geo=new THREE.PlaneGeometry(PW-.05,PH-.05);geo.translate(0,PH/2,0);
+  const cells=[];for(let bx=0;bx<12;bx++)for(let by=0;by<20;by++)for(let i=0;i<8;i++)cells.push([(bx-6.5+.5)*(4*PW+GAP)-2*PW-GAP/2+(i%4+.5)*PW+GAP/2,(by-9)*(2*PH+GAP)-PH+(i>3?PH:0)]);
+  const list=NAMES.map(()=>[]);cells.forEach((c,i)=>list[(i*7+(i>>3)*5)%12].push(c));
+  const ims=NAMES.map((nm,k)=>{const c=document.createElement('canvas');c.width=192;c.height=384;const q=c.getContext('2d');q.fillStyle='#fff';q.fillRect(0,0,192,384);q.fillStyle='rgba(0,0,0,.16)';if(k%3===0)for(let i=0;i<6;i++)q.fillRect(0,i*64,192,30);if(k%3===1)q.fillRect(16,16,160,352);
+    q.strokeStyle='rgba(255,255,255,.9)';q.setLineDash([12,9]);q.lineWidth=4;q.strokeRect(9,9,174,366);q.setLineDash([]);const cr='#fff6e2';q.fillStyle='#fff';
+    // motif and name are drawn over a dark patch so that they stay light under the tint
+    q.fillStyle='rgba(0,0,0,.55)';q.fillRect(14,238,164,86);q.fillStyle=cr;q.font=`${nm.length>5?50:nm.length>4?58:70}px Impact`;q.textAlign='center';q.textBaseline='middle';q.fillText(nm,96,284);
+    q.save();q.translate(96,130);q.fillStyle=cr;q.beginPath();const m=k%6;if(m===0){for(let i=0;i<10;i++){const a=i*Math.PI/5-1.57,s=i%2?24:60;q.lineTo(Math.cos(a)*s,Math.sin(a)*s);}}else if(m===1){q.moveTo(0,54);q.bezierCurveTo(-90,-10,-50,-70,0,-28);q.bezierCurveTo(50,-70,90,-10,0,54);}else if(m===2){q.moveTo(-60,0);q.lineTo(0,-56);q.lineTo(60,0);q.lineTo(44,0);q.lineTo(44,54);q.lineTo(-44,54);q.lineTo(-44,0);}else if(m===3){for(let i=0;i<6;i++){const a=i*1.047;q.moveTo(Math.cos(a)*36+22,Math.sin(a)*36);q.arc(Math.cos(a)*36,Math.sin(a)*36,22,0,7);}}else if(m===4){q.rect(-10,-60,58,16);q.rect(-10,-60,12,92);q.rect(38,-60,12,84);q.moveTo(2,34);q.arc(-16,34,20,0,7);q.moveTo(50,26);q.arc(32,26,20,0,7);}else{q.arc(-24,-6,32,0,7);q.moveTo(56,-6);q.arc(24,-6,32,0,7);q.moveTo(-54,8);q.lineTo(54,8);q.lineTo(0,62);}q.fill();q.restore();
+    const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=8;const im=new THREE.InstancedMesh(geo,new THREE.MeshStandardMaterial({map:tx,roughness:.95,side:THREE.DoubleSide}),list[k].length);
+    // one heart is dyed through all the panels it touches, whoever sewed them
+    im.material.onBeforeCompile=m=>{m.vertexShader='varying vec3 vR;\n'+m.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvR=vec3(instanceMatrix[3].xy+position.xy,fract(sin(dot(instanceMatrix[3].xy,vec2(1.7,3.1)))*437.5));');m.fragmentShader='varying vec3 vR;\n'+m.fragmentShader.replace('#include <color_fragment>','vec2 h=vec2(vR.x/3.75,(vR.y+.55)/3.9);float q=dot(h,h)-1.,e=q*q*q-h.x*h.x*h.y*h.y*h.y;h.y+=.01;h*=.935;q=dot(h,h)-1.;float e2=q*q*q-h.x*h.x*h.y*h.y*h.y;vec3 wm=mix(vec3(.62,.03,.06),vec3(.80,.16,.20),vR.z);diffuseColor.rgb*=e<0.?wm:(e2<0.?vec3(.95,.88,.72):vColor.rgb);');};im.userData.own=[tx];im.castShadow=im.receiveShadow=true;const col=new THREE.Color();list[k].forEach((_,i)=>im.setColorAt(i,col.set(cool[r()*6|0])));g.add(im);return im;});
+  const O=new THREE.Object3D(),cd=group([disc(1.0,'#fff4d6',{z:0,depth:.05}),paper('M-34 0C-34 -10 34 -10 34 0V150H-34Z',C.white,{z:.15,depth:.25}),paper('M-34 0C-34 -12 34 -12 34 0C34 10 20 6 16 30C8 40 4 14 -8 12C-20 12 -20 44 -28 40C-34 30 -34 10 -34 0Z','#e8dcbc',{z:.42,depth:.05}),paper('M-3 -22H3V4H-3Z',C.ink,{z:.3})],{x:0,y:.3,z:.2,s:1.0}),fl=flame(20),em=embers(30,{w:14,h:24,d:6,size:.07});cd.children[0].position.y=-1.5;cd.children[0].scale.set(1.1,.45,1);g.add(cd,fl,em);
+  return{group:g,update(b,S){const y0=cy(b),t=b*PER,front=y0+lerp(9.5,16,out(48.85,49.6,b,2));
+    ims.forEach((im,k)=>{list[k].forEach(([x,y],i)=>{const u=clamp((front-y+.9*Math.sin(x*.5))/5.5),a=(1-u*u*(3-2*u))*1.75,wv=Math.exp(-Math.pow((front-6-y)/3,2));O.position.set(x,y,.03+.5*wv);O.rotation.set(a+.10*wv*Math.sin(y+t*8),0,0);O.updateMatrix();im.setMatrixAt(i,O.matrix);});im.instanceMatrix.needsUpdate=true;});
+    fl.set(b,{x:0,y:.5,z:.75,s:1.6,k:1.05,lean:-.05});em.set(b,.8);em.position.y=y0;
+    Object.assign(S,{bg:'#e9dfc8',key:[-9,8,10],keyK:1.9,keyC:'#dfe6ff',amb:1.0,ambC:'#a9b9dd',ground:'#7a6a6a',fire:[0,1.4,3.6],fireK:1.0,lens:.03,shadow:20,shutter:.2,vig:1.1});}};}};

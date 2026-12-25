@@ -41,3 +41,18 @@ __pycache__/
 *.webm
 *.ttf
 *.otf
+
+# second film: fire/ (code only; the song, renders and the brief stay private)
+!/fire/
+/fire/*
+!/fire/src/
+!/fire/render.mjs
+!/fire/page.html
+!/fire/join.sh
+!/fire/sheet.py
+!/fire/move.js
+!/fire/audio/
+/fire/audio/*
+!/fire/audio/*.py
+!/fire/audio/motion.json
+!/fire/audio/phrases.json
