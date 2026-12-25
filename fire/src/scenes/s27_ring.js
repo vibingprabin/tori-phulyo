@@ -5,13 +5,15 @@ import {limbD,person} from '../people.js';
 import {keeper} from './s28_hands.js';
 const P=paper,R=12,TAU=Math.PI*2,IRON='#5a544b';
 // where the head of the fire is (angle from the landing place, clockwise)
-const head=b=>{const u=Math.max(0,b-76);return Math.min(TAU,.5*(u-.35*(1-Math.exp(-u/.35)))+2.458*Math.pow(clamp((b-80)/4),3));};
+const head=b=>{const u=Math.max(0,b-76);return Math.min(TAU,.5*(u-.35*(1-Math.exp(-u/.35)))+2.458*Math.pow(clamp((b-80)/4),4));};
 const when=a=>{let x=76,y=84;for(let i=0;i<30;i++){const m=(x+y)/2;head(m)<a?x=m:y=m;}return y;};
 const FILM=i=>.17+.235*i,AGE=j=>-.365*(j+1);// 14 things of the film, 7 of the ages before
 const STOP=[84.98,85.98,86.98,87.98,88.66,89.30,89.92];
 // which angle of the world is on top
-const turn=b=>{if(b<84.12){const f=head(b)-.10*smooth(76,77,b);return lerp(f,2.05,ease(79.6,83.2,b,2))+.05*smooth(83.6,84.1,b);}
- let a=2.10;for(let j=0;j<7;j++){const s=j?STOP[j-1]+.08:84.12,e=STOP[j];a=lerp(a,AGE(j),j?ease(s,e+.12,b,1.7):ease(s,e+.05,b,2.2));}a-=.24*ease(90.35,91.3,b,2);return a;};
+// the world never stands still: it rolls on until the ring closes, brakes on the hit, and goes back
+const roll=b=>{const u=b-81.8;return 2.30+.30*(u>2.1?u-(u-2.1)*(u-2.1)/.44:u);};
+const turn=b=>{if(b<84.12){const f=head(b)-.10*smooth(76,77,b);return lerp(f,roll(b),ease(79.6,82.8,b,2));}
+ let a=roll(84.12);for(let j=0;j<7;j++){const s=j?STOP[j-1]+.08:84.12,e=STOP[j];a=lerp(a,AGE(j),j?ease(s,e+.12,b,1.7):ease(s,e+.05,b,2.2));}a-=.24*ease(90.35,91.3,b,2);return a;};
 const HAND=b=>{const u=ease(90.45,91.72,b,2);return[lerp(-6.5,.1,u),lerp(9.5,14.0,u),lerp(2.5,4.4,u)];};
 const LAND={
  na:[-168,66,-156,71,-125,70,-95,69,-82,67,-94,59,-82,55,-79,52,-78,62,-65,59,-56,52,-66,45,-75,38,-81,31,-80,25,-84,30,-97,27,-97,19,-88,21,-83,10,-79,8,-86,12,-105,20,-112,30,-118,34,-124,42,-125,50,-140,60,-158,57],
@@ -47,10 +49,12 @@ const AGES=[
  ()=>({f:[1.15,2.42,.2,.66],g:[P('M-80 0V-18H80V0ZM-66 -18V-34H66V-18ZM-46 -34L-40 -150H40L46 -34ZM-66 -150V-168H66V-150Z','#d8c7a0',{depth:.3}),...[-24,-8,8,24].map(x=>P(`M${x-2.5} -40V-146H${x+2.5}V-40Z`,'#a8966c',{z:.31,depth:.02})),P('M-92 -36C-96 -72 -30 -84 16 -76C60 -74 90 -98 136 -96C152 -92 150 -74 136 -70C104 -52 80 -14 30 -8H-40C-70 -10 -90 -18 -92 -36Z','#b5562f',{y:1.66,z:.1,depth:.22,s:.0086}),P('M-84 -44C-120 -90 -150 -50 -126 -24C-112 -10 -94 -14 -82 -20L-86 -30C-104 -22 -122 -32 -120 -48C-114 -66 -100 -58 -92 -36Z','#8f3f22',{y:1.66,z:.14,s:.0086})]}),
  ()=>{const a=person({skin:'#b9835a',hair:'#2a1a12',hairStyle:'long',dress:'#7a5636',sleeve:'#b9835a',shoes:'#b9835a',pants:'#b9835a'}),k=person({skin:'#dca880',hair:'#2b1a14',hairStyle:'curly',shirt:C.cream,stripes:C.red,pants:'#7a5636',sleeve:'#dca880',shoes:'#dca880',child:1});return{f:[0,.30,.5,1.05],ppl:[a,k],g:[a,k,P('M-70 0L40 -34L46 -18L-60 12Z','#5d3a22',{z:.2}),P('M70 0L-40 -34L-46 -18L60 12Z','#4a2d1c',{z:.32}),...[-.85,-.5,.5,.85].map((x,i)=>disc(.2,'#6d675e',{x,y:.08,z:.42,depth:.1}))]};},
  ()=>({f:[-.1,3.0,.2,.8],tree:1,g:[P('M-60 0C-30 -30 -26 -120 -30 -190C-60 -230 -110 -240 -150 -290L-140 -298C-110 -262 -70 -250 -40 -236C-50 -290 -80 -330 -84 -380L-74 -382C-60 -340 -30 -310 -20 -270C-10 -320 -20 -370 0 -430L10 -428C0 -370 14 -330 14 -270C40 -300 60 -330 64 -370L74 -368C76 -320 40 -270 24 -226C60 -240 110 -240 140 -280L150 -272C120 -226 60 -214 30 -180C26 -110 34 -30 64 0Z','#6a4630',{depth:.18})]})];
+// where the two ends meet, a crest of fire runs back round the world both ways
+const wave=(a,b)=>{const u=b-84;if(u<0||u>1)return 0;const d=Math.min(a,TAU-a),x=(d-u*5.5)/.38;return 2.3*Math.exp(-x*x)*(1-.6*u);};
 export default{in:75.7,out:91.8,rig:{f:2.0,d:.72,bank:.012,hand:.8,kick:1.1,carry:.35},
- cam:b=>{const u=ease(76.1,77.5,b,2),v=ease(77.8,80.6,b,2),w=ease(80.4,83.4,b,2),x=ease(84.05,85.05,b,2.4),y=ease(89.3,90,b,2),z=ease(90.35,91.5,b,2);
+ cam:b=>{const u=ease(76.1,77.5,b,2),v=ease(77.8,80.6,b,2),w=ease(80.4,84.0,b,2),x=ease(84.05,85.05,b,2.4),y=ease(89.3,90,b,2),z=ease(90.35,91.5,b,2);
   let p=[.6,12.9,7.2],t=[.1,12.75,0],f=40;const go=(P,T,k)=>{p=p.map((q,i)=>lerp(q,P[i],k));t=t.map((q,i)=>lerp(q,T[i],k));};
-  go([-3.4,13.0,14.2],[.75,13.5,0],u);go([-1.4,15.8,19.5],[.5,13.3,0],v);go([0,1.6,79],[0,.6,0],w);go([.5*Math.sin((b-85)*.9),14.3,20.5],[0,14.1,0],x);go([-1.2,12.7,20.5],[.1,14.9,0],y);go([0,13.9,21],[0,14.0,0],z);return{p,t,fov:f,roll:-.05*u*(1-v)+.04*v*(1-w)};},
+  go([-3.4,13.0,14.2],[.75,13.5,0],u);go([-1.4,15.8,19.5],[.5,13.3,0],v);go([lerp(-13,9,clamp((b-81)/3.4)),lerp(5,-1,clamp((b-81)/3.4)),lerp(83,73,smooth(82.4,84.3,b))],[0,.4,0],w);go([.5*Math.sin((b-85)*.9),14.3,20.5],[0,14.1,0],x);go([-1.2,12.7,20.5],[.1,14.9,0],y);go([0,13.9,21],[0,14.0,0],z);return{p,t,fov:f,roll:-.05*u*(1-v)+.04*v*(1-w)};},
  build(){const g=new THREE.Group(),W=new THREE.Group(),r=rng(7);g.add(W);
   // the world: a stack of paper discs, continents, lines of latitude and longitude
   W.add(disc(R,'#15110f',{z:-1.1,depth:1.9,seg:72}),disc(R-.28,'#3b2a1f',{z:.82,depth:.12,seg:72}),disc(R-.75,'#123a4a',{z:.98,depth:.14,seg:72}),disc(FR,'#1b5a66',{z:1.16,depth:.14,seg:72}));
@@ -77,7 +81,7 @@ export default{in:75.7,out:91.8,rig:{f:2.0,d:.72,bank:.012,hand:.8,kick:1.1,carr
    W.rotation.z=G;sky.rotation.z=G*.18;
    const wp=(q,h,z)=>{const x=q-G;return[(R+h)*Math.sin(x),(R+h)*Math.cos(x),z];},seen=q=>{let d=((q-G)%TAU+TAU)%TAU;if(d>Math.PI)d=TAU-d;return close<.5||d<1.15;};
    // tongues
-   const beat=.5+.5*Math.cos(TAU*(b-Math.floor(b)));for(let i=0;i<N;i++){const q=AT[i],age=b-q.b,on=age>0?Math.min(1,age*7):0,h=on*q.h*(.62+.24*noise(t*8+i*1.7,3))*(1+.7*Math.exp(-Math.max(0,age)*1.7))*(1+.55*wide)*(1-.36*smooth(84.5,85,b))*.82*(1+.22*low+.55*pulse(b,84,1.8)+(b>84.8?.25*pulse(b,Math.floor(b),3):0));for(const m of rows){const s=m.userData.s;O.position.set((R-.06)*Math.sin(q.a),(R-.06)*Math.cos(q.a),.93+m.userData.z+.05*(i%2));O.rotation.set(0,0,-q.a+(age<1.2?.55*Math.exp(-Math.max(0,age)*2):0)+.12*noise(t*7+i,4));O.scale.set(on?s*(.55+.45*wide)*(.9+.2*q.h):0,h*s,1);O.updateMatrix();m.setMatrixAt(i,O.matrix);}}for(const m of rows)m.instanceMatrix.needsUpdate=true;
+   const beat=.5+.5*Math.cos(TAU*(b-Math.floor(b)));for(let i=0;i<N;i++){const q=AT[i],age=b-q.b,on=age>0?Math.min(1,age*7):0,h=on*q.h*(.62+.24*noise(t*8+i*1.7,3))*(1+.7*Math.exp(-Math.max(0,age)*1.7))*(1+.55*wide)*(1-.36*smooth(84.5,85,b))*.82*(1+.22*low+.45*pulse(b,84,1.8)+wave(q.a,b)+(b>84.8?.25*pulse(b,Math.floor(b),3):0));for(const m of rows){const s=m.userData.s;O.position.set((R-.06)*Math.sin(q.a),(R-.06)*Math.cos(q.a),.93+m.userData.z+.05*(i%2));O.rotation.set(0,0,-q.a+(age<1.2?.55*Math.exp(-Math.max(0,age)*2):0)+.12*noise(t*7+i,4));O.scale.set(on?s*(.55+.45*wide)*(.9+.2*q.h):0,h*s,1);O.updateMatrix();m.setMatrixAt(i,O.matrix);}}for(const m of rows)m.instanceMatrix.needsUpdate=true;
    LT.forEach((q,i)=>{const an=((Math.atan2(q[0],q[1])%TAU)+TAU)%TAU,on=smooth(0,.4,b-when(an));O.position.set(q[0],q[1],1.62);O.rotation.set(0,0,0);O.scale.setScalar(on*(.8+.5*noise(t*3+i,2)+.8*pulse(b,84,2)));O.updateMatrix();li.setMatrixAt(i,O.matrix);});li.instanceMatrix.needsUpdate=true;hills.forEach(m=>{m.visible=seen(m.userData.a);});
    // things: each hops when the fire reaches it and on the drums
    items.forEach(I=>{const v=I.h.visible=seen(I.a);if(!v)return;const j=I.i-14,at=j>=0&&b>84.3?STOP[j]:I.t,on=b>I.t,hop=.32*Math.abs(ring(b,I.t,{f:1.1,d:2}))+(j>=0?.22*Math.abs(ring(b,STOP[j]+.02,{f:1.2,d:2.6})):0),sq=1+.07*ring(b,at,{f:1.8,d:2.4})+.018*low;I.e.position.y=hop;I.e.rotation.z=.05*ring(b,at,{f:1.4,d:2})+.012*noise(t*2+I.i,5);{const q=I.s*(1+(I.i<14?.5:.25)*wide);I.e.scale.set(q/sq,q*sq,q);};

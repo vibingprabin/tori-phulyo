@@ -2,12 +2,12 @@
 // with a flame at its tail; it stops on 1983 (38), the arrow lights, and is about to leave.
 import {THREE,C,paper,rect,disc,group,text,card,flame,sparks,ease,out,inn,smooth,ring,spring,pulse,lerp,clamp,mat,noise,unlit,starD,sunD,circD,PER,music} from '../kit.js';
 import {hero} from '../people.js';
-import {CUT,N,RAD,V,AMP,pleats,rosette,RING} from './s13_marilyn.js';
+import {CUT,N,RAD,V,AMP,TW,pleats,rosette,RING} from './s13_marilyn.js';
 const HIT=38,STOP=8.5; // sectors that pass
 const count=b=>{if(b<HIT){const L=HIT-CUT,x=(b-CUT)/L,m0=V*N*L,m1=.9*L,p=8,x2=x*x,x3=x2*x;return m0*(x3-2*x2+x)+p*(3*x2-2*x3)+m1*(x3-x2);}return 8+.5*spring(b,HIT,{f:1.25,d:.28});};
 const COL=['#e0085a','#ffca00','#008fd0','#5410c8','#06993a','#fbf7ff'],year=i=>{const k=(i+21)%24;return k?1960+k:1949;};
 export default{in:CUT,out:38.65,rig:{f:2.2,d:.8,carry:0,kick:.25,bank:.01},
- cam:b=>{const a=ease(36.95,37.75,b,2.2),e=ease(38.2,38.75,b,2);return{p:[0,lerp(lerp(0,-4.5,a),-5.6,e),lerp(lerp(24.4,11.2,a),13.5,e)],t:[0,lerp(lerp(0,-4.3,a),-5.3,e),0]};},
+ cam:b=>{const a=ease(37.18,37.86,b,2.2),e=ease(38.2,38.75,b,2);return{p:[0,lerp(lerp(0,-4.5,a),-5.6,e),lerp(lerp(24.4,11.2,a),13.5,e)],t:[0,lerp(lerp(0,-4.3,a),-5.3,e),0]};},
  build(){const g=new THREE.Group(),wheel=new THREE.Group();
   const bg=paper(sunD(300,3400,24),'#c2187a',{z:-7.5,depth:.05,bevel:false}),bg2=rect(60,60,'#4a1390',{z:-8}),halo=disc(6.1,'#2a0c66',{z:-5}),halo2=disc(5.55,'#18b6d6',{z:-4.6});g.add(bg2,bg,halo,halo2);
   const sk=pleats(i=>COL[i%6],0),ros=rosette();ros.position.z=.37;wheel.add(sk,ros);
@@ -21,7 +21,7 @@ export default{in:CUT,out:38.65,rig:{f:2.2,d:.8,carry:0,kick:.25,bank:.01},
   const arrow=group([paper('M0 -205C18 -180 27 -140 27 -100V20H-27V-100C-27 -140 -18 -180 0 -205Z','#fbf8f0',{depth:.22}),paper('M0 -205C12 -188 20 -168 24 -146C10 -138 -10 -138 -24 -146C-20 -168 -12 -188 0 -205Z','#17141f',{z:.24,depth:.03}),paper('M-26 -96L-96 6V24H-26Z','#e4e0ee',{z:-.02,depth:.12}),paper('M26 -96L96 6V24H26Z','#e4e0ee',{z:-.02,depth:.12}),paper('M-90 8L-26 8V24H-96V16ZM26 8H90L96 16V24H26Z','#17141f',{z:.12,depth:.03}),paper('M-17 20H17L24 44H-24Z','#3a3548',{z:.02,depth:.18})],{y:-6.42,z:.62});g.add(arrow);const fl=flame(11);g.add(fl);
   const lamps=RING.map(([x,y])=>{const m=disc(.62,'#fff0c4',{x,y,z:-1.1,glow:1}),q=disc(.86,'#ffd31a',{x,y,z:-1.25});m.material=m.material.clone();m.userData.own=[];m.visible=q.visible=![5,6,8].includes(RING.findIndex(p=>p[0]===x&&p[1]===y));g.add(m,q);return m;});
   const kid=hero(34);g.add(kid);const sp=sparks({at:HIT,n:60,v:9,up:4,size:.075,color:'#ffd23a',life:.9,seed:21}),n2=70,conf=new THREE.InstancedMesh(new THREE.PlaneGeometry(.2,.12),new THREE.MeshStandardMaterial({color:'#fff',side:THREE.DoubleSide,roughness:.9}),n2),cc=new THREE.Color();conf.userData.own=[];for(let i=0;i<n2;i++)conf.setColorAt(i,cc.set(COL[i%6]));g.add(sp,conf);
-  return{group:g,update(b,S){const t=b*PER,n=count(b),fr=n-Math.floor(n),a=-n/N*Math.PI*2,fold=AMP*(1-smooth(CUT,CUT+.45,b))+.015;sk.set(()=>Math.PI/2,fold);wheel.rotation.z=a;face.position.z=fold+.05;
+  return{group:g,update(b,S){const t=b*PER,n=count(b),fr=n-Math.floor(n),a=-n/N*Math.PI*2,fold=AMP*(1-smooth(CUT,CUT+.45,b))+.015;sk.set(()=>Math.PI/2,fold,TW*(1-smooth(CUT,CUT+.3,b)));wheel.rotation.z=a;face.position.z=fold+.05;
     const pop=out(CUT,CUT+.18,b,2);ringM.scale.set(lerp(.955,1,pop),lerp(.955,1,pop),1);peg.position.z=lerp(-.5,0,pop);const lit=b>=HIT;
     // the tip bends with each peg and snaps back; it stands still between two pegs at the end
     const bend=lit?.10*ring(b,HIT,{f:3.2,d:2.6})+.20*pulse(b,HIT,12):.20*clamp((fr-.62)/.38)-.10*Math.exp(-fr*9)*Math.cos(fr*16)*clamp(n*2);const rise=.35*inn(38.25,38.65,b,2);
