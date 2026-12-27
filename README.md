@@ -76,3 +76,17 @@ The music is not owned by the maker of this project. All rights to the song, its
 - **Label and video source:** Music Nepal, on YouTube
 
 The music is not owned by the maker of this project. All rights to the song, its lyrics and the recording belong to their respective owners. This is a non-commercial tribute.
+
+# Khat
+
+A knight, a paper flower and a letter that opens into the land he promised her. 92 seconds, drawn entirely by code in voxels. Please listen to the full original: [the song on YouTube](https://www.youtube.com/watch?v=LUgpPmj6nR8).
+
+The film's own code is in [`knight/`](knight/). The voxel engine and renderer it runs on are not in this repository yet, and neither is the finished video.
+
+## Credits
+
+- **Song:** "Khat", 2025 (shortened)
+- **Composition, lyrics and vocals:** Navjot Ahuja
+- **Video source:** Navjot Ahuja on YouTube
+
+The music is not owned by the maker of this project. All rights to the song, its lyrics and the recording belong to their respective owners. This is a non-commercial tribute.

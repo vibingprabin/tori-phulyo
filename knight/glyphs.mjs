@@ -1,0 +1,8 @@
+// node knight/glyphs.mjs : sung words -> small bitmaps for building them from cubes (knight/audio/glyphs.json, private)
+import fs from 'fs';import {createRequire} from 'module';
+const req=createRequire(new URL('../stone/out/standalone/run_stone.mjs',import.meta.url)),{createCanvas,GlobalFonts}=req('@napi-rs/canvas');
+const W=JSON.parse(fs.readFileSync(new URL('./audio/words_full.json',import.meta.url),'utf8')),pick={paper:[0,0],flower:[0,2],letter:[1,0],god:[2,1],prayer:[3,2],house:[4,2],blue:[5,1],poet:[40,1],song:[41,0],you:[43,0],god2:[43,1]},out={};
+for(const[k,[l,n]]of Object.entries(pick)){const w=W.find(x=>x.line===l&&x.n===n)?.w;if(!w){console.log('missing',k);continue;}const H=34,c=createCanvas(400,64),g=c.getContext('2d');g.font='bold 34px "Nirmala UI"';g.textBaseline='alphabetic';g.fillStyle='#fff';g.fillText(w,8,44);const d=g.getImageData(0,0,400,64).data,on=(x,y)=>d[(y*400+x)*4+3]>110;let x0=400,x1=0,y0=64,y1=0;for(let y=0;y<64;y++)for(let x=0;x<400;x++)if(on(x,y)){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}const rows=[];for(let y=y0;y<=y1;y++){let s='';for(let x=x0;x<=x1;x++)s+=on(x,y)?'#':'.';rows.push(s);}out[k]=rows;console.log(k,x1-x0+1,y1-y0+1);}
+fs.writeFileSync(new URL('./audio/glyphs.json',import.meta.url),JSON.stringify(out));
+console.log(GlobalFonts.families.filter(f=>/Nirmala|Mangal|Noto Sans Deva/i.test(f.family)).map(f=>f.family));
+const pv=createCanvas(600,520),g=pv.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,600,520);let y=5;for(const r of Object.values(out)){r.forEach((s,j)=>[...s].forEach((ch,i)=>{if(ch==='#'){g.fillStyle='#fff';g.fillRect(5+i*3,y+j*1.2|0,3,2);}}));y+=46;}fs.writeFileSync(new URL('./audio/glyphs.png',import.meta.url),pv.toBuffer('image/png'));

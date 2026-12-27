@@ -111,3 +111,12 @@ __pycache__/
 !/rani/audio/notes.py
 !/rani/audio/cut3.py
 !/rani/audio/cue3.py
+
+# fifth film here: knight/ (code only; the song, lyrics, renders and the plan stay private)
+!/knight/
+/knight/*
+!/knight/glyphs.mjs
+!/knight/scenes/
+!/knight/src/
+/knight/src/*
+!/knight/src/main.js
